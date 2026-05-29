@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu constelación</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="intro" id="intro">
+    <div class="intro-box">
+      <h1>Hay personas que llegan como una casualidad…</h1>
+      <p>y terminan dejando pequeñas luces en la memoria.</p>
+      <button type="button" id="btnExplorar">Explorar constelación</button>
+    </div>
+  </section>
+
+  <main class="experiencia oculta" id="experiencia">
+    <header class="hud">
+      <div class="hud-left">
+        <span class="pill">Estrellas descubiertas: <strong id="contador">0/5</strong></span>
+      </div>
+
+      <div class="hud-right">
+        <span class="pill suave">Desliza el universo con tu dedo</span>
+        <button type="button" class="music-toggle" id="btnMusica">🎵 Música</button>
+      </div>
+    </header>
+
+    <div class="aviso-final" id="avisoFinal">
+      ✨ Apareció una nueva estrella
+    </div>
+
+    <section class="viewport" id="viewport">
+      <div class="space-scene" id="spaceScene">
+        <div class="glow-center" id="glowCenter"></div>
+        <div class="glow-ring ring-1"></div>
+        <div class="glow-ring ring-2"></div>
+
+        <div class="nebula-layer layer" id="nebulaLayer"></div>
+        <div class="stars-layer stars-far layer" id="starsFar"></div>
+        <div class="stars-layer stars-mid layer" id="starsMid"></div>
+        <div class="stars-layer stars-near layer" id="starsNear"></div>
+
+        <div class="shooting-star shooting-1"></div>
+        <div class="shooting-star shooting-2"></div>
+
+        <div class="universo layer" id="universo">
+          <svg class="constellation-lines" viewBox="0 0 1900 1900" preserveAspectRatio="none" aria-hidden="true">
+            <path class="constellation-path" data-needs="final,sonrisa"
+              d="M950 399 C820 220 610 250 513 646" />
+            <path class="constellation-path" data-needs="final,ojos"
+              d="M950 399 C1080 220 1290 250 1387 646" />
+            <path class="constellation-path" data-needs="sonrisa,decidida"
+              d="M513 646 C360 860 420 1060 665 1140" />
+            <path class="constellation-path" data-needs="ojos,escucharte"
+              d="M1387 646 C1540 860 1480 1060 1235 1140" />
+            <path class="constellation-path" data-needs="decidida,dulzura"
+              d="M665 1140 C760 1360 850 1460 950 1520" />
+            <path class="constellation-path" data-needs="escucharte,dulzura"
+              d="M1235 1140 C1140 1360 1050 1460 950 1520" />
+          </svg>
+
+          <button type="button" class="star" data-star="sonrisa" style="left:27%; top:34%; --glow:#ffd38a;">
+            <span class="star-core"></span>
+            <span class="star-label">Tu sonrisa</span>
+          </button>
+
+          <button type="button" class="star" data-star="ojos" style="left:73%; top:34%; --glow:#8fd8ff;">
+            <span class="star-core"></span>
+            <span class="star-label">Tus ojos</span>
+          </button>
+
+          <button type="button" class="star" data-star="decidida" style="left:35%; top:60%; --glow:#c8a7ff;">
+            <span class="star-core"></span>
+            <span class="star-label">Lo decidida que eres</span>
+          </button>
+
+          <button type="button" class="star" data-star="escucharte" style="left:65%; top:60%; --glow:#ffffff;">
+            <span class="star-core"></span>
+            <span class="star-label">Escucharte</span>
+          </button>
+
+          <button type="button" class="star" data-star="dulzura" style="left:50%; top:80%; --glow:#ff9fd7;">
+            <span class="star-core"></span>
+            <span class="star-label">Tu dulzura</span>
+          </button>
+
+          <button type="button" class="star star-final bloqueada" id="starFinal" data-star="final" style="left:50%; top:21%; --glow:#ffe7a8;">
+            <span class="star-core"></span>
+            <span class="star-label">Estrella final</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal">
+      <button type="button" class="cerrar" id="cerrarModal">← Atrás</button>
+      <div class="modal-icono" id="modalIcono">✦</div>
+      <h2 id="modalTitulo">Título</h2>
+      <p id="modalTexto"></p>
+    </div>
+  </div>
+
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="audio/musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
